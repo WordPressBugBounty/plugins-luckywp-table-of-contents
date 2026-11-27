@@ -12,7 +12,7 @@ echo Html::beginTag($containerTag, ['class' => 'lwptoc_itemWrap']);
 foreach ($items as $item) {
     echo Html::beginTag($itemTag, ['class' => 'lwptoc_item']);
     ?>
-    <a href="#<?php echo $item['id'] ?>"<?php echo $item['relNofollow'] ?>>
+    <a href="#<?php echo esc_attr($item['id']) ?>"<?php echo $item['relNofollow'] ?>>
         <?php if ($item['number']) { ?>
             <span class="lwptoc_item_number"><?php echo $item['number'] . $item['numberSuffix'] ?></span>
         <?php } ?>

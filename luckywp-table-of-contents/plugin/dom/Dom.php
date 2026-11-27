@@ -3,11 +3,18 @@
 namespace luckywp\tableOfContents\plugin\dom;
 
 use DOMDocument;
+use luckywp\tableOfContents\core\helpers\ValueHelper;
 
 class Dom
 {
 
     const BODY_ID = 'LuckyWPDomDocumentTableOfContentsBody';
+    const ENCODED_DATA_MARKER = 'lwptocEncodedData';
+
+    /**
+     * @var array
+     */
+    protected static $encodedData = [];
 
     /**
      * @param string $content
@@ -125,7 +132,9 @@ class Dom
      */
     protected static function makeEncodedComment($s)
     {
-        return '<!-- lwptocEncodedData ' . base64_encode($s) . ' -->';
+        $token = ValueHelper::randomToken();
+        static::$encodedData[$token] = $s;
+        return '<!-- ' . static::ENCODED_DATA_MARKER . ' ' . $token . ' -->';
     }
 
     /**
@@ -134,10 +143,13 @@ class Dom
      */
     protected static function prepareHtmlOut($content)
     {
-        // Закодированные данные
-        $content = preg_replace_callback('#<!-- lwptocEncodedData (.*?) -->#imsu', function ($matches) {
-            return base64_decode($matches[1]);
-        }, $content);
+        $content = preg_replace_callback(
+            '#<!-- ' . preg_quote(static::ENCODED_DATA_MARKER, '#') . ' ([A-Za-z0-9]+) -->#',
+            function ($matches) {
+                return array_key_exists($matches[1], static::$encodedData) ? static::$encodedData[$matches[1]] : $matches[0];
+            },
+            $content
+        );
 
         // HTML-сущности
         $content = strtr($content, array_flip(static::getEntitesReplacePairs()));

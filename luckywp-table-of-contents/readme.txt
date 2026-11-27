@@ -4,7 +4,7 @@ Donate link: https://theluckywp.com/product/table-of-contents/
 Tags: table of contents, toc, navigation, links, seo
 Requires at least: 4.7
 Tested up to: 6.7
-Stable tag: 2.1.14
+Stable tag: 2.1.15
 Requires PHP: 5.6.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -159,6 +159,12 @@ For non-English websites it is recommended to enable the `Intl` PHP extension.
 11. Miscellaneous Settings
 
 == Changelog ==
+
+= 2.1.15 — 2026-11-27 =
+* Fix stored XSS vulnerability: only the TOC markers created by the plugin itself are decoded now.
+* Fix stored XSS vulnerability via heading-derived anchor IDs: with the "As heading without transliterate" hash format
+  the anchor ID is now limited to letters, digits, hyphens and underscores (same as the default format), and IDs are
+  escaped on output.
 
 = 2.1.14 — 2025-04-16 =
 * Fix bug with array to string conversion.

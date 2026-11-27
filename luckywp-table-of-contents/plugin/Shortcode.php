@@ -19,6 +19,7 @@ use function is_string;
 
 class Shortcode extends BaseObject
 {
+    const ENCODED_TOC_MARKER = 'lwptocEncodedToc';
 
     /**
      * Инициализация
@@ -56,6 +57,11 @@ class Shortcode extends BaseObject
      * @var array
      */
     protected $skipText = [];
+
+    /**
+     * @var array
+     */
+    protected $encodedShortcodes = [];
 
     /**
      * Обработка шорткода
@@ -303,7 +309,14 @@ class Shortcode extends BaseObject
             }
         }
         $shortcode .= ']';
-        return $encode ? '<!-- lwptocEncodedToc ' . base64_encode($shortcode) . ' -->' : $shortcode;
+
+        if (!$encode) {
+            return $shortcode;
+        }
+
+        $token = ValueHelper::randomToken();
+        $this->encodedShortcodes[$token] = $shortcode;
+        return '<!-- ' . static::ENCODED_TOC_MARKER . ' ' . $token . ' -->';
     }
 
     /**
@@ -312,9 +325,40 @@ class Shortcode extends BaseObject
      */
     protected function decodeShorcode($content)
     {
-        return preg_replace_callback('#<!-- lwptocEncodedToc (.*?) -->#imsu', function ($matches) {
-            return base64_decode($matches[1]);
+        return preg_replace_callback($this->getEncodedTocRegex(), function ($matches) {
+            $shortcode = $this->getEncodedShortcode($matches[1]);
+            return $shortcode === null ? $matches[0] : $shortcode;
         }, $content);
+    }
+
+    /**
+     * @param string $token
+     * @return string|null
+     */
+    protected function getEncodedShortcode($token)
+    {
+        if (!array_key_exists($token, $this->encodedShortcodes)) {
+            return null;
+        }
+        $shortcode = $this->encodedShortcodes[$token];
+        return $this->isOwnShortcode($shortcode) ? $shortcode : null;
+    }
+
+    /**
+     * @param string $shortcode
+     * @return bool
+     */
+    protected function isOwnShortcode($shortcode)
+    {
+        return preg_match('/^\[' . preg_quote($this->getTag(), '/') . '(?:\s[^\[\]]*)?\]$/', $shortcode) === 1;
+    }
+
+    /**
+     * @return string
+     */
+    protected function getEncodedTocRegex()
+    {
+        return '#<!-- ' . preg_quote(static::ENCODED_TOC_MARKER, '#') . ' ([A-Za-z0-9]+) -->#';
     }
 
     /**
@@ -323,8 +367,17 @@ class Shortcode extends BaseObject
      */
     public function hasShorcode($content)
     {
-        return has_shortcode($content, $this->getTag()) ||
-            preg_match('#<!-- lwptocEncodedToc (.*?) -->#imsu', $content) === 1;
+        if (has_shortcode($content, $this->getTag())) {
+            return true;
+        }
+        if (preg_match_all($this->getEncodedTocRegex(), $content, $matches)) {
+            foreach ($matches[1] as $token) {
+                if ($this->getEncodedShortcode($token) !== null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**

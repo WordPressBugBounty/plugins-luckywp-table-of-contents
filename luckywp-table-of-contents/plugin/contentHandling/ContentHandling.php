@@ -130,6 +130,7 @@ class ContentHandling
                         ':',
                     ], '_', $id);
                     $id = html_entity_decode($id, ENT_QUOTES, get_option('blog_charset'));
+                    $id = static::sanitizeHeadingId($id);
                 } else {
                     $id = html_entity_decode($id, ENT_QUOTES, get_option('blog_charset'));
                     if (function_exists('transliterator_transliterate') && !apply_filters('lwptoc_force_wp_transliterate', false)) {
@@ -170,6 +171,20 @@ class ContentHandling
         static::$headingIds[] = $id;
 
         return $id;
+    }
+
+    /**
+     * @param string $id
+     * @return string
+     */
+    protected static function sanitizeHeadingId($id)
+    {
+        $sanitized = preg_replace('/[^\p{L}\p{M}\p{Nd}\-_ ]+/u', '', $id);
+        if ($sanitized === null) {
+            // Invalid UTF-8: fall back to the ASCII allowlist
+            $sanitized = preg_replace('/[^\d\-_A-Za-z ]+/', '', $id);
+        }
+        return $sanitized;
     }
 
     /**
