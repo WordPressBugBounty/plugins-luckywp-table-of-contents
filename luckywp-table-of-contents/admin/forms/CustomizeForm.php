@@ -191,9 +191,9 @@ class CustomizeForm extends Model
             ['hierarchical', 'boolean'],
             ['numeration', 'in', 'range' => array_keys(Core::$plugin->numerationsList)],
             ['numerationSuffix', 'in', 'range' => array_keys(Core::$plugin->getNumerationSuffixsList())],
-            ['title', 'filter', 'filter' => 'trim'],
+            ['title', 'filter', 'filter' => 'sanitize_text_field'],
             ['toggle', 'boolean'],
-            [['labelShow', 'labelHide'], 'filter', 'filter' => 'trim'],
+            [['labelShow', 'labelHide'], 'filter', 'filter' => 'sanitize_text_field'],
             [
                 'labelShow',
                 'required',
@@ -233,7 +233,7 @@ class CustomizeForm extends Model
                     return Core::$plugin->skipHeadingTextMultipleStringToString((string)$value);
                 }
             ],
-            ['containerClass', 'filter', 'filter' => 'trim'],
+            ['containerClass', 'filter', 'filter' => 'sanitize_text_field'],
         ];
     }
 

@@ -90,7 +90,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     <?php echo __('If the count of headings in the post is less, then table of contents is not displayed.', 'luckywp-table-of-contents') ?>
                 </div>
                 <div class="lwptocCustomize_field_defaultValue">
-                    <?php echo $defaultValue ?>
+                    <?php echo esc_html($defaultValue) ?>
                 </div>
             </div>
 
@@ -203,7 +203,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     if ('' == $defaultValue) {
                         echo '<i>' . __('Without title', 'luckywp-table-of-contents') . '</i>';
                     } else {
-                        echo $defaultValue;
+                        echo esc_html($defaultValue);
                     }
                     ?>
                 </div>
@@ -248,7 +248,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     ]) ?>
                 </div>
                 <div class="lwptocCustomize_field_defaultValue">
-                    <?php echo $defaultValue ?>
+                    <?php echo esc_html($defaultValue) ?>
                 </div>
             </div>
 
@@ -268,7 +268,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     ]) ?>
                 </div>
                 <div class="lwptocCustomize_field_defaultValue">
-                    <?php echo $defaultValue ?>
+                    <?php echo esc_html($defaultValue) ?>
                 </div>
             </div>
 
@@ -334,7 +334,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     ]) ?>
                 </div>
                 <div class="lwptocCustomize_field_defaultValue">
-                    <?php echo $defaultValue ?>px
+                    <?php echo esc_html($defaultValue) ?>px
                 </div>
             </div>
 
@@ -361,7 +361,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     ]) ?>
                 </div>
                 <div class="lwptocCustomize_field_defaultValue">
-                    <?php echo Core::$plugin->widthToLabel($defaultValue) ?>
+                    <?php echo esc_html(Core::$plugin->widthToLabel($defaultValue)) ?>
                 </div>
             </div>
 
@@ -407,7 +407,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     ]) ?>
                 </div>
                 <div class="lwptocCustomize_field_defaultValue">
-                    <?php echo Core::$plugin->fontSizeToLabel($defaultValue) ?>
+                    <?php echo esc_html(Core::$plugin->fontSizeToLabel($defaultValue)) ?>
                 </div>
             </div>
 
@@ -453,7 +453,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     ]) ?>
                 </div>
                 <div class="lwptocCustomize_field_defaultValue">
-                    <?php echo Core::$plugin->fontSizeToLabel($defaultValue) ?>
+                    <?php echo esc_html(Core::$plugin->fontSizeToLabel($defaultValue)) ?>
                 </div>
             </div>
 
@@ -657,7 +657,7 @@ echo $onlyBody ? '' : '<div class="lwptocCustomize lwptocCustomize-metabox">';
                     if ('' == $defaultValue) {
                         echo '<i>' . __('empty', 'luckywp-table-of-contents') . '</i>';
                     } else {
-                        echo $defaultValue;
+                        echo esc_html($defaultValue);
                     }
                     ?>
                 </div>

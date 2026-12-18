@@ -252,16 +252,16 @@ class PostSettings extends BaseObject
             $data['numerationSuffix'] = $this->numerationSuffix;
         }
         if ($this->title !== null) {
-            $data['title'] = wp_slash($this->title);
+            $data['title'] = wp_slash(sanitize_text_field($this->title));
         }
         if ($this->toggle !== null) {
             $data['toggle'] = (bool)$this->toggle;
         }
         if ($this->labelShow !== null) {
-            $data['labelShow'] = wp_slash($this->labelShow);
+            $data['labelShow'] = wp_slash(sanitize_text_field($this->labelShow));
         }
         if ($this->labelHide !== null) {
-            $data['labelHide'] = wp_slash($this->labelHide);
+            $data['labelHide'] = wp_slash(sanitize_text_field($this->labelHide));
         }
         if ($this->hideItems !== null) {
             $data['hideItems'] = (bool)$this->hideItems;
@@ -324,7 +324,7 @@ class PostSettings extends BaseObject
             $data['skipHeadingText'] = wp_slash($this->skipHeadingText);
         }
         if ($this->containerClass !== null) {
-            $data['containerClass'] = wp_slash($this->containerClass);
+            $data['containerClass'] = wp_slash(sanitize_text_field($this->containerClass));
         }
         if ($data ||
             $this->enabled != $this->defaultEnabled ||

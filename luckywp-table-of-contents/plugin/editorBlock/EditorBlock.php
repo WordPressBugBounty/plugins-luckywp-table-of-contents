@@ -24,8 +24,10 @@ class EditorBlock extends BaseObject
             'wp-components',
             'lwptoc_adminMain'
         ], Core::$plugin->version);
+        wp_register_style('lwptoc-editorBlock', $this->getUrl() . '/editorBlock.min.css', [], Core::$plugin->version);
         register_block_type('luckywp/tableofcontents', [
             'editor_script' => 'lwptoc-editorBlock',
+            'editor_style' => 'lwptoc-editorBlock',
             'render_callback' => function ($attrs) {
                 return Core::$plugin->shortcode->make($attrs);
             },
