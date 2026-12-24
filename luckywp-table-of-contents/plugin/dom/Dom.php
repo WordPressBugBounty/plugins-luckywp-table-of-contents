@@ -97,7 +97,7 @@ class Dom
     protected static function prepareHtmlIn($content)
     {
         // HTML-сущности
-        $content = strtr($content, static::getEntitesReplacePairs());
+        $content = strtr($content, static::getEntitiesReplacePairs());
 
         // CDATA
         $content = static::encode('#<!\[CDATA\[.*?\]\]>#imsu', $content);
@@ -152,7 +152,7 @@ class Dom
         );
 
         // HTML-сущности
-        $content = strtr($content, array_flip(static::getEntitesReplacePairs()));
+        $content = strtr($content, array_flip(static::getEntitiesReplacePairs()));
 
         return $content;
     }
@@ -160,11 +160,16 @@ class Dom
     /**
      * @return array
      */
-    protected static function getEntitesReplacePairs()
+    private static function getEntitiesReplacePairs()
     {
         static $pairs;
         if ($pairs === null) {
-            $pairs = include(__DIR__ . '/entities.php');
+            $entities = include(__DIR__ . '/entities.php');
+            $token = ValueHelper::randomToken();
+            $pairs = [];
+            foreach ($entities as $index => $entity) {
+                $pairs[$entity] = '--LWPDOM--' . $token . '--' . $index . '--LWPDOM--';
+            }
         }
         return $pairs;
     }

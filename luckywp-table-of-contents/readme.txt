@@ -4,7 +4,7 @@ Donate link: https://theluckywp.com/product/table-of-contents/
 Tags: table of contents, toc, navigation, links, seo
 Requires at least: 6.1
 Tested up to: 7.2
-Stable tag: 2.1.16
+Stable tag: 2.1.17
 Requires PHP: 5.6.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -159,6 +159,9 @@ For non-English websites it is recommended to enable the `Intl` PHP extension.
 11. Miscellaneous Settings
 
 == Changelog ==
+
+= 2.1.17 — 2026-12-24 =
+* Fix stored XSS vulnerability via HTML entity placeholders: entity placeholders are now randomized per request, so attacker-supplied content cannot reintroduce HTML entities after sanitization.
 
 = 2.1.16 — 2026-12-18 =
 * Fix stored XSS vulnerability via TOC post settings: the title, toggle labels and additional CSS classes are now stripped of HTML on save and escaped on output in the customize window.
